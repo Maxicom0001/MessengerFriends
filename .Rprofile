@@ -1,4 +1,4 @@
 if(interactive()){
-  source("R/compile_and_run.R")
-  source("R/dependencies.R")
+  source("compile_and_run.R")
+  source("dependencies.R")
 }
