@@ -2,6 +2,7 @@
 # source("dependencies.r")
 
 library(shiny)
+library(shinyjs)
 library(bslib)
 library(plotly)
 library(tidyverse)
@@ -27,9 +28,26 @@ ui <- page_fillable(
         textOutput("uploaded_zipfiles_succes_panel")
       ),
       card(
-        class = "flex-grow-1 mb-0",
-        card_header("Chats")
-      ),
+        class = "h-100 mb-0",
+        card_header(class = "py-2 px-2", "Chats"),
+        card_body(
+          class = "p-1 gap-1",
+          actionButton(
+            inputId = "test2",
+            label = "All chats",
+            class = "w-100 mb-0 text-start",
+            icon = shiny::icon("users"),
+            style = "font-size: 0.8rem; background-color: #f4f4f5; border: 1px solid #d4d4d8; color: #18181b;"
+        ),
+          actionButton(
+            inputId = "test3",
+            label = "JanKowalski",
+            class = "w-100 mb-0 text-start",
+            icon = shiny::icon("user"),
+            style = "font-size: 0.8rem; background-color: #f4f4f5; border: 1px solid #d4d4d8; color: #18181b;"
+        )
+      )
+    ),
       card(
         class = "flex-shrink-0 mb-0",
         actionButton("delete_all", "Delete all data", class = "btn-danger w-100")
@@ -186,6 +204,19 @@ server <- function(input, output) {
   #   input$zipfiles
   # })
   # reactive({read_zipfiles(zipfiles()$datapath)})
+  observe({
+    input$uploaded_zipfiles
+    input$delete_all
+    has_files <- length(list.files(".data", all.files = FALSE, recursive = TRUE)) > 0
+    if (has_files) {
+      enable("delete_all")
+    } else {
+      disable("delete_all")
+    }
+  })
+  observeEvent(input$delete_all, {
+    print("Data deletion not implemented yet")
+  })
 }
 
 shinyApp(ui, server)
