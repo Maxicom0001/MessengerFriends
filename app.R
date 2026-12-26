@@ -27,21 +27,46 @@ ui <- page_fillable(
 )
 
 server <- function(input, output) {
-  epsteinfiles = reactive({
-    req(input$file)
-    input$file
+  observeEvent(input$zipfiles, {
+    listdatapaths <- input$zipfiles$datapath
+    print(summary(listdatapaths))
+    print(listdatapaths)
+    print(typeof(listdatapaths))
+    print("loops test")
+    for(datapath in listdatapaths){
+      print(add_filepath_string(datapath))
+    }
   })
-  output$content = renderText({
-    return_txt_contents(epsteinfiles()$datapath)
-  })
-  output$content2 = renderText({
-    return_temp_filepath(epsteinfiles()$datapath)
-  })
-  zipfiles = reactive({
-    req(input$zipfiles)
-    input$zipfiles
-  })
-  reactive({read_zipfiles(zipfiles()$datapath)})
+
+
+  # epsteinfiles = reactive({
+  #   req(input$file)
+  #   input$file
+  # })
+  # zipfiles = reactive({
+  #   req(input$zipfiles)
+  #   input$zipfiles
+  # })
+
+  # typeof = reactive({
+  #   req(zipfiles())
+  #   print(typeof(zipfiles()))
+  # })
+  
+  # typeof(zipfiles())
+  # summary(zipfiles())
+
+  # output$content = renderText({
+  #   return_txt_contents(epsteinfiles()$datapath)
+  # })
+  # output$content2 = renderText({
+  #   return_temp_filepath(zipfiles()$datapath)
+  # })
+  # zipfiles = reactive({
+  #   req(input$zipfiles)
+  #   input$zipfiles
+  # })
+  # reactive({read_zipfiles(zipfiles()$datapath)})
 }
 
 shinyApp(ui, server)
