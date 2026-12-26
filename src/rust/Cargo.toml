@@ -15,6 +15,7 @@ path = 'document.rs'
 
 [dependencies]
 extendr-api = '*'
+zip = "9.10.1"
 
 [profile.release]
 lto = true
