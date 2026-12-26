@@ -5,10 +5,11 @@
 #' @useDynLib ProjektSPD1, .registration = TRUE
 NULL
 
-#' Return string `"Hello world!"` to R.
 #' @export
-hello_world <- function() .Call(wrap__hello_world)
+add_filepath_string <- function(filepath) .Call(wrap__add_filepath_string, filepath)
 
-add <- function(a, b) .Call(wrap__add, a, b)
+getdirff <- function() .Call(wrap__getdirff)
+
+preprocess <- function() .Call(wrap__preprocess)
 
 # nolint end

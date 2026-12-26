@@ -142,6 +142,19 @@ ui <- page_fillable(
   # )
 
 server <- function(input, output) {
+  observeEvent(input$zipfiles, {
+    listdatapaths <- input$zipfiles$datapath
+    print(summary(listdatapaths))
+    print(listdatapaths)
+    print(typeof(listdatapaths))
+    print("loops test")
+    for(datapath in listdatapaths){
+      print(add_filepath_string(datapath))
+    }
+    preprocess()
+  })
+
+  print(getdirff())
   output$uploaded_zipfiles_succes_panel <- renderText("Uploading was un/succesful!")
 
   output$test_cartesian <- renderPlotly({
@@ -223,11 +236,24 @@ server <- function(input, output) {
   #   req(input$file)
   #   input$file
   # })
+  # zipfiles = reactive({
+  #   req(input$zipfiles)
+  #   input$zipfiles
+  # })
+
+  # typeof = reactive({
+  #   req(zipfiles())
+  #   print(typeof(zipfiles()))
+  # })
+  
+  # typeof(zipfiles())
+  # summary(zipfiles())
+
   # output$content = renderText({
   #   return_txt_contents(epsteinfiles()$datapath)
   # })
   # output$content2 = renderText({
-  #   return_temp_filepath(epsteinfiles()$datapath)
+  #   return_temp_filepath(zipfiles()$datapath)
   # })
   # zipfiles = reactive({
   #   req(input$zipfiles)
