@@ -17,6 +17,19 @@ ui <- page_fillable(
       class = "d-flex flex-column h-100 gap-2",
       card(
         class = "flex-shrink-0 mb-0",
+        p(
+          class = "d-flex align-items-center gap-2 mb-0",
+          shiny::icon("facebook-messenger"),
+          "Messenger Friends",
+          style = "font-size: 1.2rem; color: #18181b; font-weight:800;"
+        ),
+        p(
+          "Created by Mateusz Lis",
+          style = "font-size: 0.7rem; color: #575757; line-height:0.1; margin: 0; padding: 0;"
+        )
+      ),
+      card(
+        class = "flex-shrink-0 mb-0",
         markdown("Download your chat history from [link](https://accountscenter.meta.com/)"),
         fileInput(
           "uploaded_zipfiles",
@@ -221,7 +234,7 @@ server <- function(input, output) {
   #   input$zipfiles
   # })
   # reactive({read_zipfiles(zipfiles()$datapath)})
-  selected_file <- reactiveVal(NULL)
+  selected_file <- reactiveVal(NULL) # it is actually a path
 
   observe({
     input$all_chats_file_button
