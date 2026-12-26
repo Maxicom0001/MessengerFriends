@@ -8,4 +8,8 @@ NULL
 #' @export
 add_filepath_string <- function(filepath) .Call(wrap__add_filepath_string, filepath)
 
+getdirff <- function() .Call(wrap__getdirff)
+
+preprocess <- function() .Call(wrap__preprocess)
+
 # nolint end
