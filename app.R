@@ -12,8 +12,6 @@ ui <- page_fillable(
     col_widths = c(3, 7, 2),
     fill = TRUE,
     fillable = TRUE,
-
-    # Left column
     div(
       class = "d-flex flex-column h-100 gap-2",
       card(
@@ -37,16 +35,14 @@ ui <- page_fillable(
         actionButton("delete_all", "Delete all data", class = "btn-danger w-100")
       )
     ),
-
-    # Center column
     navset_card_tab(
       id = "plot_navbar",
       title = "Data analysis",
       full_screen = TRUE,
       height = "100%",
       nav_panel("a", plotlyOutput("test_cartesian", height = "100%")),
-      nav_panel("b", "heatmap"),
-      nav_panel("c", "diff2"),
+      nav_panel("b", plotlyOutput("test_heatmap", , height = "100%")),
+      nav_panel("c", plotlyOutput("test_pyramid", height = "100%")),
       nav_panel("d", "diff3"),
 
       footer = card_footer(
@@ -58,11 +54,19 @@ ui <- page_fillable(
         )
       )
     ),
-
-    # Right column
     card(
       class = "h-100 mb-0",
-      card_header("Scripts")
+      card_header(class = "py-2 px-2", "Scripts"),
+      card_body(
+        class = "p-1 gap-1",
+        actionButton(
+          inputId = "test",
+          label = "fn preprocess_zipfiles()",
+          class = "w-100 mb-0 text-start",
+          icon = shiny::icon("rust"),
+          style = "font-family: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace; font-size: 0.8rem; background-color: #f4f4f5; border: 1px solid #d4d4d8; color: #18181b;"
+        )
+      )
     )
   )
 )
@@ -114,6 +118,7 @@ ui <- page_fillable(
 
 server <- function(input, output) {
   output$uploaded_zipfiles_succes_panel <- renderText("Uploading was un/succesful!")
+
   output$test_cartesian <- renderPlotly({
   df <- tibble(
     x = seq(-10, 10, length.out = 200),
@@ -128,7 +133,44 @@ server <- function(input, output) {
     labs(x = "x", y = "y")
 
   ggplotly(p) |> config(displaylogo = FALSE)
-})
+  })
+
+  output$test_heatmap <- renderPlotly({
+    days <- c("Pon", "Wt", "Śr", "Czw", "Pt", "Sob", "Nd")
+    hours <- sprintf("%02d:00", c(4:23, 0:3))
+
+    dataFrame <- expand_grid(day = days, hour = hours) |>
+      mutate(
+        day = factor(day, levels = rev(days)),
+        hour = factor(hour, levels = hours),
+        count = sample(0:120, n(), replace = TRUE)
+      )
+    p <- ggplot(dataFrame, aes(x = hour, y = day, fill = count)) +
+      geom_tile(color = "white", linewidth = 0.3) +
+      theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+      labs(x = NULL, y = NULL, fill = "Msgs")
+    ggplotly(p) |> config(displaylogo = FALSE)
+  })
+
+  output$test_pyramid <- renderPlotly({
+    dates <- seq.Date(as.Date("2026-11-01"), by = "day", length.out = 20)
+    dataFrame <- tibble(
+      day = rep(dates, 2),
+      user = rep(c("User A", "User B"), each = length(dates)),
+      msgs = sample(5:100, 2 * length(dates), replace = TRUE)
+    ) |> mutate(msgs_signed = if_else(user == "User A", -msgs, msgs))
+
+    onebar <- ggplot(
+      dataFrame,
+      aes(x = msgs, fill = user, y = msgs_signed)
+    ) + geom_col()
+
+    p <- onebar + scale_y_continuous(
+    labels = abs, 
+    limits = max(dataFrame$msgs) * c(-1,1)
+    ) + coord_flip() + labs(x = "msg count", y = "user", fill = "count", title = "title")
+    ggplotly(p) |> config(displaylogo = FALSE)
+  })
   # epsteinfiles = reactive({
   #   req(input$file)
   #   input$file
