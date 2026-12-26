@@ -36,9 +36,10 @@ server <- function(input, output) {
     for(datapath in listdatapaths){
       print(add_filepath_string(datapath))
     }
+    preprocess()
   })
 
-
+  print(getdirff())
   # epsteinfiles = reactive({
   #   req(input$file)
   #   input$file
