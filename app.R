@@ -52,9 +52,9 @@ ui <- page_fillable(
       title = "Data analysis",
       full_screen = TRUE,
       height = "100%",
-      nav_panel("a", plotlyOutput("test_cartesian", height = "100%")),
-      nav_panel("b", plotlyOutput("test_heatmap", , height = "100%")),
-      nav_panel("c", plotlyOutput("test_pyramid", height = "100%")),
+      nav_panel("Cartesian Plot", plotlyOutput("test_cartesian", height = "100%")),
+      nav_panel("Heatmap", plotlyOutput("test_heatmap", , height = "100%")),
+      nav_panel("Pyramid Plot", plotlyOutput("test_pyramid", height = "100%")),
       nav_panel("d", "diff3"),
 
       footer = card_footer(
