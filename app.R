@@ -33,19 +33,13 @@ ui <- page_fillable(
         card_body(
           class = "p-1 gap-1",
           actionButton(
-            inputId = "test2",
+            inputId = "all_chats_file_button",
             label = "All chats",
             class = "w-100 mb-0 text-start",
             icon = shiny::icon("users"),
             style = "font-size: 0.8rem; background-color: #f4f4f5; border: 1px solid #d4d4d8; color: #18181b;"
         ),
-          actionButton(
-            inputId = "test3",
-            label = "JanKowalski",
-            class = "w-100 mb-0 text-start",
-            icon = shiny::icon("user"),
-            style = "font-size: 0.8rem; background-color: #f4f4f5; border: 1px solid #d4d4d8; color: #18181b;"
-        )
+          uiOutput("all_files_available")
       )
     ),
       card(
@@ -189,6 +183,29 @@ server <- function(input, output) {
     ) + coord_flip() + labs(x = "day", y = "user", fill = "count", title = "title")
     ggplotly(p) |> config(displaylogo = FALSE)
   })
+
+  output$all_files_available <- renderUI({
+    files <- list.files(".data/preprocessed", pattern = "\\.csv$", full.names = FALSE)
+    if (length(files) == 0){
+      return(
+            p("JanKowalski",
+            class = "w-100 mb-0 text-start",
+            icon = shiny::icon("user"),
+            style = "font-size: 0.8rem; background-color: #f4f4f5; border: 1px solid #d4d4d8; color: #18181b;"
+        )
+      )
+    }
+
+    lapply(seq_along(files), function(i) {   
+      actionButton(
+        inputId = paste0("chat_file_",i),
+        label = tools::file_path_sans_ext(files[i]),
+        class = "w-100 mb-0 text-start",
+        icon = shiny::icon("user"),
+        style = "font-size: 0.8rem; background-color: #f4f4f5; border: 1px solid #d4d4d8; color: #18181b;"
+      )
+    })
+  })
   # epsteinfiles = reactive({
   #   req(input$file)
   #   input$file
@@ -204,6 +221,31 @@ server <- function(input, output) {
   #   input$zipfiles
   # })
   # reactive({read_zipfiles(zipfiles()$datapath)})
+  selected_file <- reactiveVal(NULL)
+
+  observe({
+    input$all_chats_file_button
+    input$uploaded_zipfiles
+    input$delete_all
+    observeEvent(input$all_chats_file_button, {
+      selected_file <- reactiveVal(NULL)
+      print("all chats so selected file is null")
+    })
+  })
+
+  observe({
+    input$uploaded_zipfiles
+    input$delete_all
+    files <- list.files(".data/preprocessed", pattern = "\\.csv$", full.names = FALSE)
+
+    lapply(seq_along(files), function(i) {
+      observeEvent(input[[paste0("chat_file_", i)]], {
+        selected_file(file.path(".data", files[i]))
+        print(selected_file)
+      }, ignoreInit = TRUE)
+    })
+  })
+
   observe({
     input$uploaded_zipfiles
     input$delete_all
