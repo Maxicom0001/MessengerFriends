@@ -162,13 +162,13 @@ server <- function(input, output) {
 
     onebar <- ggplot(
       dataFrame,
-      aes(x = msgs, fill = user, y = msgs_signed)
+      aes(x = day, fill = user, y = msgs_signed)
     ) + geom_col()
 
     p <- onebar + scale_y_continuous(
     labels = abs, 
     limits = max(dataFrame$msgs) * c(-1,1)
-    ) + coord_flip() + labs(x = "msg count", y = "user", fill = "count", title = "title")
+    ) + coord_flip() + labs(x = "day", y = "user", fill = "count", title = "title")
     ggplotly(p) |> config(displaylogo = FALSE)
   })
   # epsteinfiles = reactive({
