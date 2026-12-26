@@ -82,9 +82,9 @@ fn zipfile_handle(archivefile: ZipFile<File>) -> String{
 
     for message in chatfile.messages {
         let out = message.sender_name +
-            ", " +
-            &message.content.unwrap() +
-            ", " +
+            "\x1F" +
+            &message.content.unwrap().replace("\n", " ") +
+            "\x1F" +
             &message.timestamp_ms.to_string() + "\n";
         output.push_str(&out);
     }
